@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梁语桐 - 个人简历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+SC:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS Custom Properties — Soft Pink Playful Theme
+   ============================================================ */
+:root {
+    --color-bg: #fdf5f7;
+    --color-surface: #ffffff;
+    --color-text: #3d2c3a;
+    --color-text-secondary: #6b5b68;
+    --color-text-muted: #a894a2;
+    --color-border: #f0e4e9;
+    --color-border-strong: #e8d4de;
+
+    /* Playful pastel accents */
+    --color-pink: #e895a8;
+    --color-pink-light: #f7d4de;
+    --color-pink-soft: rgba(232, 149, 168, 0.08);
+    --color-pink-glow: rgba(232, 149, 168, 0.18);
+
+    --color-lavender: #b8add8;
+    --color-lavender-light: #e2ddf2;
+    --color-lavender-soft: rgba(184, 173, 216, 0.08);
+
+    --color-mint: #8ec8b8;
+    --color-mint-light: #c8ece1;
+    --color-mint-soft: rgba(142, 200, 184, 0.08);
+
+    --color-coral: #f0a090;
+    --color-coral-soft: rgba(240, 160, 144, 0.08);
+
+    --color-sky: #8cb8e0;
+    --color-sky-soft: rgba(140, 184, 224, 0.08);
+
+    --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    --radius-2xl: 32px;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-pink-light) transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-pink-light); border-radius: 3px; }
+
+/* ============================================================
+   Dot Grid Background Pattern (inspired by html-in-canvas)
+   ============================================================ */
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Subtle dot grid */
+    background-image: radial-gradient(circle, rgba(232,149,168,0.18) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* Floating decorative blobs — soft pastel circles */
+.bg-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.22;
+    z-index: 0;
+    pointer-events: none;
+    animation: blobFloat 24s ease-in-out infinite;
+}
+
+.bg-blob--1 {
+    width: 500px; height: 500px;
+    background: var(--color-pink-light);
+    top: -10%; left: -8%;
+    animation-delay: 0s;
+}
+
+.bg-blob--2 {
+    width: 400px; height: 400px;
+    background: var(--color-lavender-light);
+    bottom: -5%; right: -6%;
+    animation-delay: -8s;
+}
+
+.bg-blob--3 {
+    width: 350px; height: 350px;
+    background: var(--color-mint-light);
+    top: 45%; left: 55%;
+    animation-delay: -16s;
+}
+
+@keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25%  { transform: translate(60px, -40px) scale(1.12); }
+    50%  { transform: translate(-30px, 30px) scale(0.92); }
+    75%  { transform: translate(-50px, -20px) scale(1.06); }
+}
+
+/* ============================================================
+   Side Navigation Dots
+   ============================================================ */
+.nav-dots {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(232,149,168,0.3);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.nav-dot:hover {
+    background: var(--color-pink);
+    transform: scale(1.35);
+    box-shadow: 0 0 12px rgba(232,149,168,0.4);
+}
+
+.nav-dot--active {
+    background: var(--color-pink);
+    box-shadow: 0 0 14px rgba(232,149,168,0.5);
+    width: 12px; height: 12px;
+}
+
+/* Tooltip label on hover */
+.nav-dot::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+    font-weight: 600;
+    background: var(--color-surface);
+    padding: 4px 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.nav-dot:hover::after {
+    opacity: 1;
+}
+
+/* ============================================================
+   Main Scroll Container
+   ============================================================ */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Each section = one viewport, snap target */
+.section {
+    min-height: 100vh;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    position: relative;
+}
+
+.section__inner {
+    width: 100%;
+    max-width: 780px;
+    z-index: 1;
+}
+
+/* ============================================================
+   Layered Card System (inspired by html-in-canvas)
+   ============================================================ */
+/* Outer translucent shell */
+.card-shell {
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(232,149,168,0.15);
+    border-radius: var(--radius-2xl);
+    padding: 3px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 40px rgba(232,149,168,0.08);
+    transition: all var(--transition-normal);
+}
+
+.card-shell:hover {
+    box-shadow: 0 16px 56px rgba(232,149,168,0.14);
+    border-color: rgba(232,149,168,0.25);
+}
+
+/* Inner solid card */
+.card-inner {
+    background: var(--color-surface);
+    border-radius: calc(var(--radius-2xl) - 4px);
+    padding: 28px 32px;
+    border: 1px solid var(--color-border);
+}
+
+/* ============================================================
+   Section: Home / Hero
+   ============================================================ */
+.hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Avatar */
+.hero__avatar-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, #fce4ec, #f8d8e0, #e8d4f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 40px rgba(232,149,168,0.2);
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.8);
+}
+
+.hero__avatar-placeholder {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--color-pink);
+    opacity: 0.55;
+    user-select: none;
+}
+
+.hero__avatar-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: none;
+}
+
+.hero__avatar-img--loaded {
+    display: block;
+}
+
+.hero__name {
+    font-size: clamp(2rem, 4.5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--color-text) 0%, var(--color-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero__title {
+    font-size: 0.95rem;
+    color: var(--color-pink);
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding: 6px 20px;
+    background: var(--color-pink-soft);
+    border: 1px solid rgba(232,149,168,0.15);
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.hero__tagline {
+    font-size: 0.98rem;
+    color: var(--color-text-secondary);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.hero__contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.hero__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 15px;
+    background: var(--color-surface);
+    border-radius: 18px;
+    border: 1px solid var(--color-border);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.hero__contact-item:hover {
+    border-color: var(--color-pink-light);
+    box-shadow: 0 2px 12px rgba(232,149,168,0.1);
+    transform: translateY(-1px);
+}
+
+/* Quick info mini cards */
+.hero__quick-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+    max-width: 500px;
+}
+
+.hero__info-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 14px 10px;
+    text-align: center;
+    transition: all var(--transition-fast);
+}
+
+.hero__info-card:hover {
+    border-color: var(--color-pink-light);
+    box-shadow: 0 4px 16px rgba(232,149,168,0.08);
+    transform: translateY(-2px);
+}
+
+.hero__info-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 3px;
+}
+
+.hero__info-value {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+/* Scroll hint */
+.scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.45;
+    animation: hintPulse 2.5s ease-in-out infinite;
+}
+
+.scroll-hint span {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+}
+
+.scroll-hint__line {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--color-pink), transparent);
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.65; transform: translateX(-50%) translateY(5px); }
+}
+
+/* ============================================================
+   Section Headers
+   ============================================================ */
+.section__header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.section__number {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-pink);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    opacity: 0.7;
+}
+
+.section__title {
+    font-size: clamp(1.4rem, 2.8vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.section__subtitle {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+}
+
+/* ============================================================
+   Timeline Items (Experience)
+   ============================================================ */
+.timeline-item {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 16px;
+    border-left: 1.5px solid var(--color-border-strong);
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-pink);
+    box-shadow: 0 0 8px rgba(232,149,168,0.35);
+}
+
+.timeline-item:nth-child(2n)::before { background: var(--color-mint); box-shadow: 0 0 8px rgba(142,200,184,0.35); }
+.timeline-item:nth-child(3n)::before { background: var(--color-lavender); box-shadow: 0 0 8px rgba(184,173,216,0.35); }
+
+.timeline__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.timeline__title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.timeline__subtitle {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+.timeline__date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    padding: 3px 10px;
+    background: var(--color-pink-soft);
+    border-radius: 8px;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.timeline__tag {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.timeline__tag--work { background: var(--color-pink-soft); color: var(--color-pink); }
+.timeline__tag--project { background: var(--color-mint-soft); color: #6aad9a; }
+.timeline__tag--campus { background: var(--color-coral-soft); color: var(--color-coral); }
+
+.timeline__list {
+    list-style: none;
+    padding: 0;
+}
+
+.timeline__list li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.timeline__list li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    color: var(--color-pink);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.timeline__list li strong { color: var(--color-text); }
+
+/* ============================================================
+   Education
+   ============================================================ */
+.edu-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.edu-badge--school { background: var(--color-coral-soft); color: var(--color-coral); }
+.edu-badge--award { background: var(--color-lavender-soft); color: #8a7dba; }
+
+.edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.edu-school { font-size: 1.1rem; font-weight: 700; }
+.edu-degree { font-size: 0.86rem; color: var(--color-text-secondary); }
+
+.edu-date {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-text-muted);
+    padding: 3px 12px;
+    background: var(--color-pink-soft);
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.edu-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.edu-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.edu-stat-value { font-weight: 700; color: var(--color-text); }
+
+/* ============================================================
+   Skills
+   ============================================================ */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.skill-category__title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Skill bar */
+.skill-bar-item { margin-bottom: 10px; }
+.skill-bar-item:last-child { margin-bottom: 0; }
+
+.skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 3px;
+    color: var(--color-text-secondary);
+}
+
+.skill-bar-label span:last-child {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+}
+
+.skill-bar-track {
+    height: 5px;
+    background: var(--color-pink-soft);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.skill-bar-fill--pink { background: linear-gradient(90deg, var(--color-pink-light), var(--color-pink)); }
+.skill-bar-fill--mint { background: linear-gradient(90deg, var(--color-mint-light), var(--color-mint)); }
+.skill-bar-fill--lavender { background: linear-gradient(90deg, var(--color-lavender-light), var(--color-lavender)); }
+
+/* Skill tags */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-tag {
+    font-size: 0.78rem;
+    padding: 5px 13px;
+    background: var(--color-pink-soft);
+    border-radius: 12px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.skill-tag:hover {
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+    background: rgba(232,149,168,0.06);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   Certificates
+   ============================================================ */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.cert-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cert-card__icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.cert-card__icon--award { background: var(--color-coral-soft); }
+.cert-card__icon--cert { background: var(--color-mint-soft); }
+.cert-card__icon--lang { background: var(--color-lavender-soft); }
+
+.cert-card__name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.cert-card__desc {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+}
+
+/* ============================================================
+   Portfolio
+   ============================================================ */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.portfolio-card__icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background: var(--color-pink-soft);
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.portfolio-card__platform {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-pink);
+    margin-bottom: 4px;
+}
+
+.portfolio-card__title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.portfolio-card__desc {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.portfolio-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-pink);
+    padding: 7px 16px;
+    border-radius: 14px;
+    background: var(--color-pink-soft);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    align-self: flex-start;
+    border: 1px solid transparent;
+}
+
+.portfolio-card__link:hover {
+    background: rgba(232,149,168,0.12);
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+}
+
+.portfolio-card__link-arrow {
+    transition: transform var(--transition-fast);
+}
+
+.portfolio-card__link:hover .portfolio-card__link-arrow {
+    transform: translateX(3px);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+}
+
+/* ============================================================
+   Scroll-driven reveal animations
+   ============================================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal-stagger--visible > *:nth-child(1) { transition-delay: 0.04s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(3) { transition-delay: 0.16s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(4) { transition-delay: 0.22s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(5) { transition-delay: 0.28s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(6) { transition-delay: 0.34s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(7) { transition-delay: 0.40s; opacity: 1; transform: translateY(0); }
+.reveal-stagger--visible > *:nth-child(8) { transition-delay: 0.46s; opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   Responsive: Mobile
+   ============================================================ */
+@media (max-width: 768px) {
+    .nav-dots {
+        right: 8px;
+        gap: 10px;
+    }
+
+    .nav-dot { width: 8px; height: 8px; }
+    .nav-dot--active { width: 10px; height: 10px; }
+    .nav-dot::after { display: none; }
+
+    .section { padding: 56px 18px; }
+
+    .card-inner { padding: 20px 16px; }
+    .card-shell { border-radius: var(--radius-xl); }
+    .card-inner { border-radius: calc(var(--radius-xl) - 4px); }
+
+    .skills-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+
+    .hero__quick-info { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .hero__avatar-wrapper { width: 115px; height: 115px; }
+    .hero__avatar-placeholder { font-size: 2.3rem; }
+
+    .timeline__header { flex-direction: column; }
+
+    .bg-blob { filter: blur(65px); }
+    .bg-blob--1 { width: 300px; height: 300px; }
+    .bg-blob--2 { width: 250px; height: 250px; }
+    .bg-blob--3 { width: 220px; height: 220px; }
+
+    .bg-pattern { background-size: 22px 22px; }
+}
+
+@media (max-width: 400px) {
+    .hero__contact { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     Background: dot grid pattern + floating pastel blobs
+     ============================================================ -->
+<div class="bg-pattern" aria-hidden="true"></div>
+<div class="bg-blob bg-blob--1" aria-hidden="true"></div>
+<div class="bg-blob bg-blob--2" aria-hidden="true"></div>
+<div class="bg-blob bg-blob--3" aria-hidden="true"></div>
+
+<!-- ============================================================
+     Side Navigation Dots
+     ============================================================ -->
+<nav class="nav-dots" id="navDots" aria-label="栏目导航">
+    <button class="nav-dot nav-dot--active" data-section="home" data-label="首页"></button>
+    <button class="nav-dot" data-section="experience" data-label="工作/项目经历"></button>
+    <button class="nav-dot" data-section="education" data-label="教育背景"></button>
+    <button class="nav-dot" data-section="skills" data-label="技能特长"></button>
+    <button class="nav-dot" data-section="certificates" data-label="证书/荣誉"></button>
+    <button class="nav-dot" data-section="portfolio" data-label="项目作品集"></button>
+</nav>
+
+<!-- ============================================================
+     Main Scroll Container
+     ============================================================ -->
+<main>
+
+<!-- ====== Section 01: Home / Hero ====== -->
+<section class="section" id="section-home">
+    <div class="section__inner hero reveal" id="reveal-hero">
+        <!-- Avatar with graceful CSS fallback -->
+        <div class="hero__avatar-wrapper" id="avatarWrapper">
+            <span class="hero__avatar-placeholder" id="avatarPlaceholder">语桐</span>
+            <img class="hero__avatar-img" id="avatarImg" alt="梁语桐" />
+        </div>
+
+        <h1 class="hero__name">梁语桐</h1>
+        <div class="hero__title">求职意向：人力资源 / 教务管理 / 品牌策划</div>
+        <p class="hero__tagline">
+            历史学背景出身，兼具人事行政与教育管理双重经验。<br>善于统筹协调、流程优化与跨部门沟通，持续在实践中探索"与人联结"的职业价值。
+        </p>
+
+        <div class="hero__contact">
+            <span class="hero__contact-item">📱 183-4615-7373</span>
+            <span class="hero__contact-item">✉️ 2641993879@qq.com</span>
+            <span class="hero__contact-item">📍 黑龙江省哈尔滨市</span>
+        </div>
+
+        <div class="hero__quick-info">
+            <div class="hero__info-card">
+                <div class="hero__info-label">年龄</div>
+                <div class="hero__info-value">22 岁</div>
+            </div>
+            <div class="hero__info-card">
+                <div class="hero__info-label">民族</div>
+                <div class="hero__info-value">汉族</div>
+            </div>
+            <div class="hero__info-card">
+                <div class="hero__info-label">政治面貌</div>
+                <div class="hero__info-value">共青团员</div>
+            </div>
+            <div class="hero__info-card">
+                <div class="hero__info-label">籍贯</div>
+                <div class="hero__info-value">哈尔滨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint" aria-hidden="true">
+        <span>向下滚动</span>
+        <div class="scroll-hint__line"></div>
+    </div>
+</section>
+
+<!-- ====== Section 02: Work & Project Experience ====== -->
+<section class="section" id="section-experience">
+    <div class="section__inner">
+        <div class="section__header reveal" id="reveal-exp-header">
+            <div class="section__number">02 / 经历</div>
+            <h2 class="section__title">工作 / 项目经历</h2>
+            <p class="section__subtitle">实习经历 · 项目实践 · 校园工作</p>
+        </div>
+
+        <div class="reveal-stagger" id="reveal-exp">
+
+            <!-- 实习: 华南师范大学附属花都学校 -->
+            <div class="card-shell">
+                <div class="card-inner timeline-item">
+                    <span class="timeline__tag timeline__tag--work">实习经历</span>
+                    <div class="timeline__header">
+                        <div>
+                            <div class="timeline__title">华南师范大学附属花都学校</div>
+                            <div class="timeline__subtitle">教务管理 / 行政</div>
+                        </div>
+                        <div class="timeline__date">2025.09 – 2025.11</div>
+                    </div>
+                    <ul class="timeline__list">
+                        <li><strong>课程管理创新：</strong>统筹初中历史课程规划，运用时间轴、历史地图等工具建设教学资源库，设计9节标准化示范课模板，形成可复制的"具象化历史教学"模式并在年级组推广。</li>
+                        <li><strong>教研支持体系：</strong>主导8次"同课异构"集体备课，提炼15例跨学科融合案例，撰写20份评课报告，建立"观察-反馈-迭代"闭环教研机制。</li>
+                        <li><strong>质量监控实施：</strong>构建学业评价体系，主导3次单元测试及2次月考命题阅卷，推动"教-学-评"一体化质量监控。</li>
+                        <li><strong>行政事务：</strong>统筹课间操检查、班级事务协调等日常行政工作，组织5次主题班会及30余次一对一谈心，构建"管理-教育-服务"三位一体班级管理模式。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 项目: 大家之声 -->
+            <div class="card-shell">
+                <div class="card-inner timeline-item">
+                    <span class="timeline__tag timeline__tag--project">项目经历</span>
+                    <div class="timeline__header">
+                        <div>
+                            <div class="timeline__title">大家之声 · 我与名家面对面</div>
+                            <div class="timeline__subtitle">项目负责人</div>
+                        </div>
+                        <div class="timeline__date">2024.09 – 2025.10</div>
+                    </div>
+                    <ul class="timeline__list">
+                        <li><strong>项目介绍：</strong>策划"校史文博之约"文化实践项目，打造"读书·创作·讲校史故事"品牌活动。首期邀请儿童文学作家一苇、澳门科技大学博士蓝庆保返校，围绕"创意写作"主题开展面对面交流。</li>
+                        <li><strong>项目职责：</strong>统筹活动全流程，包括嘉宾邀约、议程设计、现场主持；协调校史文博馆资源，对接非正式课程体系；组织50余名学生参与互动，收集反馈优化后续方案。</li>
+                        <li><strong>项目成果：</strong>促成嘉宾向华师附小捐赠《中国故事》100册；超60%现场观众主动提问，活动满意度达95%；形成可复制的标准化流程，为后续6期活动奠定基础。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 项目: 朴声新绎 -->
+            <div class="card-shell">
+                <div class="card-inner timeline-item">
+                    <span class="timeline__tag timeline__tag--project">项目经历</span>
+                    <div class="timeline__header">
+                        <div>
+                            <div class="timeline__title">朴声新绎 · 新生新师校史教育</div>
+                            <div class="timeline__subtitle">项目负责人</div>
+                        </div>
+                        <div class="timeline__date">2024.09 – 2025.10</div>
+                    </div>
+                    <ul class="timeline__list">
+                        <li><strong>项目介绍：</strong>面向2024级新生及新入职教师开展校史文博馆沉浸式教育，通过"知来路，启新程"主题讲解，帮助新人快速融入华师文化，建立身份认同。</li>
+                        <li><strong>项目成果：</strong>累计接待本科及研究生新生6000余人，新教师150余人；讲解覆盖校史馆535件展品、文博馆195件（套）珍贵文物。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 项目: 声传大疆 -->
+            <div class="card-shell">
+                <div class="card-inner timeline-item">
+                    <span class="timeline__tag timeline__tag--project">项目经历</span>
+                    <div class="timeline__header">
+                        <div>
+                            <div class="timeline__title">声传大疆 · 粤藏连线</div>
+                            <div class="timeline__subtitle">项目负责人</div>
+                        </div>
+                        <div class="timeline__date">2024.09 – 2025.10</div>
+                    </div>
+                    <ul class="timeline__list">
+                        <li><strong>项目介绍：</strong>联合西藏林芝市八一中学等10所院校开展"粤藏连线，献礼祖国"线上活动，通过校史红色文化宣讲铸牢中华民族共同体意识，向新中国成立75周年献礼。</li>
+                        <li><strong>项目职责：</strong>联动研究生支教团、援藏援疆支教队搭建线上平台；挖掘校史红色素材，制作宣讲视频3部；组织书信配对活动，协调300封信件往来。</li>
+                        <li><strong>项目成果：</strong>覆盖西藏、新疆10所院校，影响学生1000余人；完成线上连线8场，视频播放量超5000次；收到观后感300余篇，其中23篇优秀成果在校媒刊发。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 实习: 武汉竹叶山集团 -->
+            <div class="card-shell">
+                <div class="card-inner timeline-item">
+                    <span class="timeline__tag timeline__tag--work">实习经历</span>
+                    <div class="timeline__header">
+                        <div>
+                            <div class="timeline__title">武汉竹叶山集团股份有限公司</div>
+                            <div class="timeline__subtitle">人事助理</div>
+                        </div>
+                        <div class="timeline__date">2024.06 – 2024.09</div>
+                    </div>
+                    <ul class="timeline__list">
+                        <li><strong>招聘流程：</strong>协助完成校园招聘及社会招聘，累计发布职位信息10余条，筛选简历200余份，安排面试30余人次，负责面试引导、反馈跟进及人才库更新。</li>
+                        <li><strong>培训支持：</strong>组织新员工入职培训5场次，整理培训资料并跟踪效果。协助季度绩效考核，统计180余份考评数据，形成基础分析报告。</li>
+                        <li><strong>薪酬福利：</strong>核算月度工资表及社保公积金缴纳，配合优化员工福利方案，收集员工需求反馈，辅助完成弹性福利选项调研。</li>
+                        <li><strong>办公与会议：</strong>承担办公用品采购与管理，建立库存台账并实时监控；协助组织公司内部会议，包括通知发布、场地布置、设备调试及纪要整理。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 校园: 校史文化宣讲社 -->
+            <div class="card-shell">
+                <div class="card-inner timeline-item">
+                    <span class="timeline__tag timeline__tag--campus">校园经历</span>
+                    <div class="timeline__header">
+                        <div>
+                            <div class="timeline__title">校史文化宣讲社（隶属校史文博馆）</div>
+                            <div class="timeline__subtitle">社长 / 秘书处部长</div>
+                        </div>
+                        <div class="timeline__date">2024.10 – 2025.10</div>
+                    </div>
+                    <ul class="timeline__list">
+                        <li><strong>制度建设：</strong>全面主持社团工作，主导完成招新、章程修订及组织架构优化，建立标准化的"老带新"培训机制，提升团队整体的叙事表达与接待能力。</li>
+                        <li><strong>活动策划：</strong>策划落地"粤疆连线""校史定向越野"等8场大型品牌活动，累计覆盖超1000人次；协助举办校史展览及开学导览，服务超500人。</li>
+                        <li><strong>行政事务：</strong>统筹会议组织、档案管理及物资筹备，熟悉费用报销审核规范及多部门协作流程。</li>
+                        <li><strong>公众号运营：</strong>撰写并推送微信公众号文章15篇，具备优秀的文案写作、排版编辑及新媒体运营能力。</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ====== Section 03: Education ====== -->
+<section class="section" id="section-education">
+    <div class="section__inner">
+        <div class="section__header reveal" id="reveal-edu-header">
+            <div class="section__number">03 / 教育</div>
+            <h2 class="section__title">教育背景</h2>
+            <p class="section__subtitle">学历与学业成果</p>
+        </div>
+
+        <div class="reveal-stagger" id="reveal-edu">
+            <div class="card-shell">
+                <div class="card-inner">
+                    <span class="edu-badge edu-badge--school">211 / 双一流</span>
+                    <div class="edu-header">
+                        <div>
+                            <div class="edu-school">华南师范大学</div>
+                            <div class="edu-degree">历史学（学士） · 历史文化学院</div>
+                        </div>
+                        <div class="edu-date">2022.09 – 2026.06</div>
+                    </div>
+                    <div class="edu-stats">
+                        <div class="edu-stat">📊 专业绩点：<span class="edu-stat-value">3.12 / 5.0</span></div>
+                        <div class="edu-stat">📈 均分：<span class="edu-stat-value">81.2</span></div>
+                        <div class="edu-stat">🏅 学生骨干：<span class="edu-stat-value">院学生会基层骨干</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-shell">
+                <div class="card-inner">
+                    <span class="edu-badge edu-badge--award">获奖</span>
+                    <div class="edu-header">
+                        <div>
+                            <div class="edu-school" style="font-size:1rem;">2023 "外研社·国才杯" 全国大学生外语能力大赛</div>
+                            <div class="edu-degree">英语组写作赛项 · 三等奖</div>
+                        </div>
+                        <div class="edu-date">2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== Section 04: Skills ====== -->
+<section class="section" id="section-skills">
+    <div class="section__inner">
+        <div class="section__header reveal" id="reveal-skills-header">
+            <div class="section__number">04 / 技能</div>
+            <h2 class="section__title">技能特长</h2>
+            <p class="section__subtitle">专业技能 · 工具掌握 · 语言能力</p>
+        </div>
+
+        <div class="skills-grid reveal-stagger" id="reveal-skills">
+            <!-- 办公技能 -->
+            <div class="card-shell">
+                <div class="card-inner">
+                    <div class="skill-category__title">💼 办公技能</div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-label"><span>MS Office 办公套件</span><span>精通</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill skill-bar-fill--pink" style="width:90%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-label"><span>Excel 函数与数据处理</span><span>熟练</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill skill-bar-fill--pink" style="width:82%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-label"><span>PPT 演示制作</span><span>熟练</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill skill-bar-fill--pink" style="width:85%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-label"><span>钉钉 / 企业微信管理</span><span>熟练</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill skill-bar-fill--lavender" style="width:78%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 新媒体 -->
+            <div class="card-shell">
+                <div class="card-inner">
+                    <div class="skill-category__title">📱 新媒体与数字化工具</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">公众号运营</span>
+                        <span class="skill-tag">Axure 原型设计</span>
+                        <span class="skill-tag">秀米排版</span>
+                        <span class="skill-tag">H5 制作</span>
+                        <span class="skill-tag">剪映 视频剪辑</span>
+                        <span class="skill-tag">DeepSeek 等 AI 工具</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 语言 -->
+            <div class="card-shell">
+                <div class="card-inner">
+                    <div class="skill-category__title">🌐 语言能力</div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-label"><span>英语 CET-4（听说读写良好）</span><span>良好</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill skill-bar-fill--mint" style="width:72%"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-label"><span>普通话二级甲等</span><span>二甲</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill skill-bar-fill--mint" style="width:88%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 软技能 -->
+            <div class="card-shell">
+                <div class="card-inner">
+                    <div class="skill-category__title">🧠 核心软技能</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">跨部门协调</span>
+                        <span class="skill-tag">活动统筹策划</span>
+                        <span class="skill-tag">团队管理</span>
+                        <span class="skill-tag">流程优化</span>
+                        <span class="skill-tag">公众表达</span>
+                        <span class="skill-tag">文案写作</span>
+                        <span class="skill-tag">数据分析</span>
+                        <span class="skill-tag">培训组织</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== Section 05: Certificates & Honors ====== -->
+<section class="section" id="section-certificates">
+    <div class="section__inner">
+        <div class="section__header reveal" id="reveal-cert-header">
+            <div class="section__number">05 / 证书</div>
+            <h2 class="section__title">证书 / 荣誉</h2>
+            <p class="section__subtitle">资格证书 · 语言证书 · 竞赛获奖</p>
+        </div>
+
+        <div class="cert-grid reveal-stagger" id="reveal-cert">
+            <div class="card-shell">
+                <div class="card-inner cert-card">
+                    <div class="cert-card__icon cert-card__icon--cert">📜</div>
+                    <div>
+                        <div class="cert-card__name">高中历史教师资格证</div>
+                        <div class="cert-card__desc">具备高中历史学科教学资格</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-shell">
+                <div class="card-inner cert-card">
+                    <div class="cert-card__icon cert-card__icon--lang">🗣️</div>
+                    <div>
+                        <div class="cert-card__name">普通话二级甲等</div>
+                        <div class="cert-card__desc">国家普通话水平测试等级证书</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-shell">
+                <div class="card-inner cert-card">
+                    <div class="cert-card__icon cert-card__icon--lang">🔤</div>
+                    <div>
+                        <div class="cert-card__name">大学英语四级 (CET-4)</div>
+                        <div class="cert-card__desc">英语听说读写能力良好</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-shell">
+                <div class="card-inner cert-card">
+                    <div class="cert-card__icon cert-card__icon--cert">🚗</div>
+                    <div>
+                        <div class="cert-card__name">C1 驾驶证</div>
+                        <div class="cert-card__desc">持 C1 类机动车驾驶资格</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-shell" style="grid-column: 1 / -1;">
+                <div class="card-inner cert-card">
+                    <div class="cert-card__icon cert-card__icon--award">🏆</div>
+                    <div>
+                        <div class="cert-card__name">"外研社·国才杯" 英语写作三等奖</div>
+                        <div class="cert-card__desc">2023 年全国大学生外语能力大赛英语组写作赛项</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== Section 06: Portfolio ====== -->
+<section class="section" id="section-portfolio">
+    <div class="section__inner">
+        <div class="section__header reveal" id="reveal-portfolio-header">
+            <div class="section__number">06 / 作品</div>
+            <h2 class="section__title">项目作品集</h2>
+            <p class="section__subtitle">个人作品 · 公众号文章 · 项目产出</p>
+        </div>
+
+        <div class="portfolio-grid reveal-stagger" id="reveal-portfolio">
+            <div class="card-shell">
+                <div class="card-inner" style="display:flex;flex-direction:column;height:100%;">
+                    <div class="portfolio-card__icon-wrap">📝</div>
+                    <div class="portfolio-card__platform">微信公众号</div>
+                    <div class="portfolio-card__title">校史文博之约 · 创意写作面对面</div>
+                    <div class="portfolio-card__desc">
+                        策划"读书·创作·讲校史故事"品牌活动记录，首期邀请儿童文学作家一苇、澳门科技大学博士蓝庆保返校，围绕创意写作主题开展深度交流。
+                    </div>
+                    <a class="portfolio-card__link" href="https://mp.weixin.qq.com/s/WZ3wvpCUu5-m_Hh5zjf-Zg" target="_blank" rel="noopener noreferrer">
+                        阅读原文 <span class="portfolio-card__link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-shell">
+                <div class="card-inner" style="display:flex;flex-direction:column;height:100%;">
+                    <div class="portfolio-card__icon-wrap">📝</div>
+                    <div class="portfolio-card__platform">微信公众号</div>
+                    <div class="portfolio-card__title">校史文化宣讲 · 粤藏连线献礼祖国</div>
+                    <div class="portfolio-card__desc">
+                        联合西藏林芝市八一中学等10所院校开展线上活动，通过校史红色文化宣讲铸牢中华民族共同体意识，向新中国成立75周年献礼。
+                    </div>
+                    <a class="portfolio-card__link" href="https://mp.weixin.qq.com/s/tPg9ptpa3PdF9KVxswq-gw" target="_blank" rel="noopener noreferrer">
+                        阅读原文 <span class="portfolio-card__link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer class="footer">
+    © 2026 梁语桐 · 个人简历 &nbsp;|&nbsp; Scroll to explore ✦
+</footer>
+
+<!-- ============================================================
+     JavaScript
+     ============================================================ -->
+<script>
+(function () {
+    'use strict';
+
+    // ============================================================
+    // 1. 头像优先级探测：avatar.png → avatar.jpg → avatar.jpeg
+    // ============================================================
+    function loadAvatar() {
+        var avatarImg = document.getElementById('avatarImg');
+        var placeholder = document.getElementById('avatarPlaceholder');
+        var candidates = ['avatar.png', 'avatar.jpg', 'avatar.jpeg'];
+
+        function tryLoad(src) {
+            return new Promise(function (resolve) {
+                var img = new Image();
+                img.onload = function () { resolve(src); };
+                img.onerror = function () { resolve(false); };
+                img.src = src;
+            });
+        }
+
+        function probeInOrder(index) {
+            if (index >= candidates.length) {
+                console.log('头像图片未找到，使用 CSS 占位样式。请将 avatar.png/.jpg/.jpeg 放入同目录。');
+                return;
+            }
+            tryLoad(candidates[index]).then(function (result) {
+                if (result) {
+                    avatarImg.src = result;
+                    avatarImg.classList.add('hero__avatar-img--loaded');
+                    placeholder.style.display = 'none';
+                    console.log('头像加载成功: ' + result);
+                } else {
+                    probeInOrder(index + 1);
+                }
+            });
+        }
+
+        probeInOrder(0);
+    }
+
+    // ============================================================
+    // 2. Intersection Observer — 更新侧边导航圆点激活态
+    // ============================================================
+    var sections = document.querySelectorAll('.section');
+    var navDots = document.querySelectorAll('.nav-dot');
+
+    var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                var activeSection = entry.target.id.replace('section-', '');
+                navDots.forEach(function (dot) {
+                    if (dot.getAttribute('data-section') === activeSection) {
+                        dot.classList.add('nav-dot--active');
+                    } else {
+                        dot.classList.remove('nav-dot--active');
+                    }
+                });
+            }
+        });
+    }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+
+    sections.forEach(function (sec) { sectionObserver.observe(sec); });
+
+    // ============================================================
+    // 3. 侧边导航点击 → 滚动到对应 section
+    // ============================================================
+    navDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+            var target = document.getElementById('section-' + this.getAttribute('data-section'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // ============================================================
+    // 4. Scroll-driven reveal animations
+    // ============================================================
+    var revealElements = document.querySelectorAll('.reveal, .reveal-stagger');
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                if (entry.target.classList.contains('reveal-stagger')) {
+                    entry.target.classList.add('reveal-stagger--visible');
+                } else {
+                    entry.target.classList.add('reveal--visible');
+                }
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+
+    revealElements.forEach(function (el) { revealObserver.observe(el); });
+
+    // ============================================================
+    // 5. 技能进度条动画 — 进入视口时触发
+    // ============================================================
+    var skillsSection = document.getElementById('section-skills');
+    var skillBarsAnimated = false;
+
+    var skillsObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting && !skillBarsAnimated) {
+                skillBarsAnimated = true;
+                var bars = document.querySelectorAll('.skill-bar-fill');
+                bars.forEach(function (bar) {
+                    var targetWidth = bar.style.width;
+                    bar.style.width = '0';
+                    void bar.offsetWidth;
+                    bar.style.width = targetWidth;
+                });
+                skillsObserver.unobserve(skillsSection);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    if (skillsSection) skillsObserver.observe(skillsSection);
+
+    // ============================================================
+    // 6. 键盘导航：↑↓ 切换 section
+    // ============================================================
+    var currentIndex = 0;
+
+    function updateIndex() {
+        var scrollCenter = window.scrollY + window.innerHeight / 2;
+        sections.forEach(function (sec, i) {
+            if (scrollCenter >= sec.offsetTop && scrollCenter < sec.offsetTop + sec.offsetHeight) {
+                currentIndex = i;
+            }
+        });
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            updateIndex();
+            if (currentIndex < sections.length - 1) {
+                currentIndex++;
+                sections[currentIndex].scrollIntoView({ behavior: 'smooth' });
+            }
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            updateIndex();
+            if (currentIndex > 0) {
+                currentIndex--;
+                sections[currentIndex].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+
+    window.addEventListener('scroll', function () {
+        if (!window._scrollTicking) {
+            requestAnimationFrame(function () {
+                updateIndex();
+                window._scrollTicking = false;
+            });
+            window._scrollTicking = true;
+        }
+    });
+
+    // ============================================================
+    // 7. 初始化
+    // ============================================================
+    function init() {
+        loadAvatar();
+        updateIndex();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+</body>
+</html>
